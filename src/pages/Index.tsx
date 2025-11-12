@@ -7,16 +7,18 @@ import dashboardIllustration from '@/assets/dashboard-illustration.png';
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Sidebar */}
-      <Sidebar />
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Sidebar - Fixed/Sticky */}
+      <div className="flex-shrink-0">
+        <Sidebar />
+      </div>
       
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      {/* Main Content - Scrollable */}
+      <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
         
-        {/* Main Dashboard */}
-        <main className="flex-1 p-6">
+        {/* Main Dashboard - Scrollable Content */}
+        <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
               {/* Main Content Area */}

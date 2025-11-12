@@ -7,8 +7,8 @@
 @layer base {
   :root {
   
-    --background: 0 0% 95.3%; /* F3F3F3 */
-    --foreground: 210 15% 11%; /* 191A23 */
+    --background: 0 0% 95.3%; /*  */
+    --foreground: 210 15% 11%; /*  */
     --card: 0 0% 100%;
     --card-foreground: 210 15% 11%;
 
@@ -16,11 +16,11 @@
     --popover-foreground: 210 15% 11%;
 
    
-    --primary: 74 100% 69%; /* B9FF66 */
+    --primary: 74 100% 69%; /*  */
     --primary-foreground: 210 15% 11%;
     
 
-    --secondary: 210 15% 11%; /* 191A23 */
+    --secondary: 210 15% 11%; /*  */
     --secondary-foreground: 0 0% 100%;
 
   

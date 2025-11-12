@@ -78,7 +78,7 @@ const OfferCard = ({ offer }: { offer: any }) => (
       <div className="flex-1">
         <div className="flex items-start justify-between mb-2">
           <div>
-            <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+            <h3 className="font-semibold text-foreground">
               {offer.title}
             </h3>
             <p className="text-sm text-muted-foreground">{offer.description}</p>
@@ -87,8 +87,8 @@ const OfferCard = ({ offer }: { offer: any }) => (
             </Badge>
           </div>
           <div className="text-right">
-            <p className="text-xl font-bold text-primary">
-              {offer.reward} <span className="text-sm text-muted-foreground">USD</span>
+            <p className="text-xl font-bold text-green-600">
+              {offer.reward} <span className="text-sm font-bold text-green-600">USD</span>
             </p>
           </div>
         </div>
@@ -118,13 +118,18 @@ const OfferCard = ({ offer }: { offer: any }) => (
 
 const Offers = () => {
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar />
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Sidebar - Fixed/Sticky */}
+      <div className="flex-shrink-0">
+        <Sidebar />
+      </div>
       
-      <div className="flex-1 flex flex-col">
+      {/* Main Content - Scrollable */}
+      <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
         
-        <main className="flex-1 p-6">
+        {/* Main Content - Scrollable */}
+        <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
             {/* Page Header */}
             <div className="mb-8">

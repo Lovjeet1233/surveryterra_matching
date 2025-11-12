@@ -32,13 +32,18 @@ const Leaderboard = () => {
   const surveysToNext = 9;
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar />
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Sidebar - Fixed/Sticky */}
+      <div className="flex-shrink-0">
+        <Sidebar />
+      </div>
       
-      <div className="flex-1 flex flex-col">
+      {/* Main Content - Scrollable */}
+      <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
         
-        <main className="flex-1 p-6">
+        {/* Main Content - Scrollable */}
+        <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-7xl mx-auto">
             {/* Page Header */}
             <div className="mb-8">

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Sidebar } from '@/components/Sidebar';
 import { Header } from '@/components/Header';
 import { Card } from '@/components/ui/card';
@@ -22,15 +23,76 @@ import {
   Edit
 } from 'lucide-react';
 
+type UserProfile = {
+  _id: string;
+  fullName: string;
+  email: string;
+  onboarding?: {
+    name: string;
+    gender: string;
+    age: string;
+    country: string;
+    zipcode: string;
+    employmentStatus?: string;
+    incomeRange?: string;
+    educationLevel?: string;
+    ethnicity?: string;
+    maritalStatus?: string;
+    numberOfChildren?: string;
+    occupation?: string;
+    industry?: string;
+    residenceType?: string;
+    savedAt: number;
+  };
+  createdAt: string;
+};
+
 const Account = () => {
+  const navigate = useNavigate();
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          setLoading(false);
+          return;
+        }
+
+        const response = await fetch('http://localhost:5175/user/profile', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (response.ok) {
+          const profile = await response.json();
+          setUserProfile(profile);
+        }
+      } catch (error) {
+        console.error('Failed to fetch profile:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, []);
   return (
-    <div className="flex min-h-screen bg-background">
-      <Sidebar />
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Sidebar - Fixed/Sticky */}
+      <div className="flex-shrink-0">
+        <Sidebar />
+      </div>
       
-      <div className="flex-1 flex flex-col">
+      {/* Main Content - Scrollable */}
+      <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
         
-        <main className="flex-1 p-6">
+        {/* Main Content - Scrollable */}
+        <main className="flex-1 overflow-y-auto p-6">
           <div className="max-w-4xl mx-auto">
             {/* Page Header */}
             <div className="mb-8">
@@ -48,8 +110,10 @@ const Account = () => {
                     <div className="w-20 h-20 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
                       <User className="text-primary-foreground" size={32} />
                     </div>
-                    <h3 className="text-xl font-bold text-foreground">John Doe</h3>
-                    <p className="text-muted-foreground">john.doe@email.com</p>
+                    <h3 className="text-xl font-bold text-foreground">
+                      {userProfile?.fullName || 'Loading...'}
+                    </h3>
+                    <p className="text-muted-foreground">{userProfile?.email || ''}</p>
                     <Badge className="mt-2 bg-brand-green text-primary-foreground">
                       Level 1 Member
                     </Badge>
@@ -116,30 +180,126 @@ const Account = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="firstName">First Name</Label>
-                      <Input id="firstName" defaultValue="John" />
-                    </div>
-                    <div>
-                      <Label htmlFor="lastName">Last Name</Label>
-                      <Input id="lastName" defaultValue="Doe" />
+                      <Label htmlFor="fullName">Full Name</Label>
+                      <Input id="fullName" value={userProfile?.fullName || ''} readOnly />
                     </div>
                     <div>
                       <Label htmlFor="email">Email Address</Label>
-                      <Input id="email" type="email" defaultValue="john.doe@email.com" />
+                      <Input id="email" type="email" value={userProfile?.email || ''} readOnly />
                     </div>
-                    <div>
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" type="tel" defaultValue="+1 (555) 123-4567" />
-                    </div>
-                    <div>
-                      <Label htmlFor="birthdate">Date of Birth</Label>
-                      <Input id="birthdate" type="date" defaultValue="1990-01-01" />
-                    </div>
-                    <div>
-                      <Label htmlFor="country">Country</Label>
-                      <Input id="country" defaultValue="United States" />
-                    </div>
+                    {userProfile?.onboarding && (
+                      <>
+                        <div>
+                          <Label htmlFor="onboardingName">Display Name</Label>
+                          <Input id="onboardingName" value={userProfile.onboarding.name} readOnly />
+                        </div>
+                        <div>
+                          <Label htmlFor="gender">Gender</Label>
+                          <Input id="gender" value={userProfile.onboarding.gender} readOnly />
+                        </div>
+                        <div>
+                          <Label htmlFor="age">Age</Label>
+                          <Input id="age" value={userProfile.onboarding.age} readOnly />
+                        </div>
+                        <div>
+                          <Label htmlFor="country">Country</Label>
+                          <Input id="country" value={userProfile.onboarding.country} readOnly />
+                        </div>
+                        <div>
+                          <Label htmlFor="zipcode">Zip Code</Label>
+                          <Input id="zipcode" value={userProfile.onboarding.zipcode} readOnly />
+                        </div>
+                        {userProfile.onboarding.employmentStatus && (
+                          <div>
+                            <Label htmlFor="employment">Employment Status</Label>
+                            <Input id="employment" value={userProfile.onboarding.employmentStatus} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.incomeRange && (
+                          <div>
+                            <Label htmlFor="income">Income Range</Label>
+                            <Input id="income" value={userProfile.onboarding.incomeRange} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.educationLevel && (
+                          <div>
+                            <Label htmlFor="education">Education Level</Label>
+                            <Input id="education" value={userProfile.onboarding.educationLevel} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.ethnicity && (
+                          <div>
+                            <Label htmlFor="ethnicity">Ethnicity</Label>
+                            <Input id="ethnicity" value={userProfile.onboarding.ethnicity} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.maritalStatus && (
+                          <div>
+                            <Label htmlFor="marital">Marital Status</Label>
+                            <Input id="marital" value={userProfile.onboarding.maritalStatus} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.numberOfChildren && (
+                          <div>
+                            <Label htmlFor="children">Number of Children</Label>
+                            <Input id="children" value={userProfile.onboarding.numberOfChildren} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.occupation && (
+                          <div>
+                            <Label htmlFor="occupation">Occupation</Label>
+                            <Input id="occupation" value={userProfile.onboarding.occupation} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.industry && (
+                          <div>
+                            <Label htmlFor="industry">Industry</Label>
+                            <Input id="industry" value={userProfile.onboarding.industry} readOnly />
+                          </div>
+                        )}
+                        {userProfile.onboarding.residenceType && (
+                          <div>
+                            <Label htmlFor="residence">Residence Type</Label>
+                            <Input id="residence" value={userProfile.onboarding.residenceType} readOnly />
+                          </div>
+                        )}
+                      </>
+                    )}
                   </div>
+                  
+                  {userProfile?.onboarding && (
+                    <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span className="text-sm font-medium text-green-800">Onboarding Completed</span>
+                      </div>
+                      <p className="text-sm text-green-700">
+                        Profile setup completed on {new Date(userProfile.onboarding.savedAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                  )}
+                  
+                  {!userProfile?.onboarding && !loading && (
+                    <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <div className="flex items-center justify-between gap-4">
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                            <span className="text-sm font-medium text-yellow-800">Onboarding Incomplete</span>
+                          </div>
+                          <p className="text-sm text-yellow-700">
+                            Complete your profile setup to unlock personalized surveys and all features.
+                          </p>
+                        </div>
+                        <Button 
+                          onClick={() => navigate('/onboarding')}
+                          className="bg-yellow-600 hover:bg-yellow-700 flex-shrink-0"
+                        >
+                          Complete Now
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </Card>
 
                 {/* Account Preferences */}

@@ -4,7 +4,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
 const sidebarItems = [
-  { icon: Home, label: 'Home', path: '/' },
   { icon: FileText, label: 'Surveys', path: '/surveys' },
   { icon: Gift, label: 'Offers', path: '/offers', badge: 'NEW' },
   { icon: Trophy, label: 'Leaderboard', path: '/leaderboard' },
@@ -21,16 +20,16 @@ export const Sidebar = () => {
   const location = useLocation();
   
   return (
-    <div className="w-64 h-screen bg-card border-r border-border flex flex-col">
+    <div className="w-64 h-full bg-card border-r border-border flex flex-col">
       {/* Logo */}
-      <div className="p-6 border-b border-border">
+      <div className="p-6 border-b border-border flex-shrink-0">
         <Link to="/" className="block">
           <span className="text-2xl font-logo text-foreground">Surveyterra</span>
         </Link>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6">
+      <nav className="flex-1 px-4 py-6 overflow-y-auto">
         <ul className="space-y-2">
           {sidebarItems.map((item) => {
             const isActive = location.pathname === item.path;

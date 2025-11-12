@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import rightSideImage from '../assets/rightside.png';
 
 const styles = `
@@ -517,6 +518,8 @@ const SurveyTerraLogin: React.FC<SurveyTerraLoginProps> = ({
   rightImageSrc,
   isLoading = false
 }) => {
+  const navigate = useNavigate();
+  
   const [formData, setFormData] = useState<LoginFormData>({
     email: '',
     password: '',
@@ -540,10 +543,26 @@ const SurveyTerraLogin: React.FC<SurveyTerraLoginProps> = ({
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (onLogin) {
       onLogin(formData);
+    } else {
+      try {
+        const resp = await fetch('http://localhost:5175/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: formData.email, password: formData.password })
+        });
+        if (!resp.ok) throw new Error('Login failed');
+        const data = await resp.json();
+        localStorage.setItem('authToken', data.token);
+        localStorage.setItem('authUser', JSON.stringify(data.user));
+      } catch (err) {
+        // fallback to local-only flow on failure
+      }
+      const isCompleted = localStorage.getItem('onboardingCompleted') === 'true';
+      navigate(isCompleted ? '/index' : '/onboarding');
     }
   };
 
@@ -681,7 +700,11 @@ const SurveyTerraLogin: React.FC<SurveyTerraLoginProps> = ({
               className="forgot-password"
               onClick={(e) => {
                 e.preventDefault();
-                if (onForgotPassword) onForgotPassword();
+                if (onForgotPassword) {
+                  onForgotPassword();
+                } else {
+                  navigate('/forgot-password');
+                }
               }}
             >
               Forgot Password
@@ -708,7 +731,11 @@ const SurveyTerraLogin: React.FC<SurveyTerraLoginProps> = ({
               className="signup-link-text"
               onClick={(e) => {
                 e.preventDefault();
-                if (onSignUp) onSignUp();
+                if (onSignUp) {
+                  onSignUp();
+                } else {
+                  navigate('/signup');
+                }
               }}
             >
               Sign up

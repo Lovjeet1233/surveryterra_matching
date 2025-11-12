@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
+import rightsideimage from '../assets/rightsideimage.png';
 // CSS styles as a string
 const styles = `
 /* CSS Variables for Color Scheme */
@@ -1113,6 +1113,8 @@ const SurveyTerraHomepage: React.FC<SurveyTerraHomepageProps> = ({
   onButtonClick,
   onFormSubmit
 }) => {
+  const navigate = useNavigate();
+  
   const [formData, setFormData] = useState<FormData>({
     contactType: 'sayHi',
     name: '',
@@ -1151,6 +1153,9 @@ const SurveyTerraHomepage: React.FC<SurveyTerraHomepageProps> = ({
   const handleButtonClick = (action: string) => {
     if (onButtonClick) {
       onButtonClick(action);
+    } else if (action === 'start-earning' || action === 'earn-now') {
+      // Default behavior - navigate to login
+      navigate('/login');
     }
   };
 
